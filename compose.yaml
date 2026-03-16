@@ -1,0 +1,17 @@
+services:
+  db:
+    image: redis:alpine
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      - REDIS_HOST=db
+    ports:
+      - "8000:8000"
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"

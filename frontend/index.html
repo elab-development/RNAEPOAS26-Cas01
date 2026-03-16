@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head><title>Docker Vežba</title></head>
+<body>
+    <h1>Student Dashboard</h1>
+    <h2 id="counter">Učitavam...</h2>
+    <script>
+        // Pristupamo backendu preko porta 8000
+        fetch('http://localhost:8000/api')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('counter').innerText = 
+                    `${data.message} | Poseta broj: ${data.counter}`;
+            });
+    </script>
+</body>
+</html>
